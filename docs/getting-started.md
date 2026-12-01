@@ -10,6 +10,9 @@ below because it is live on mainnet with a public host; the other public
 members follow the same steps, bbox for one in its
 [user guide](https://github.com/lightwebinc/bbox/blob/main/docs/user-guide.md)
 and [configuration](https://github.com/lightwebinc/bbox/blob/main/docs/configuration.md).
+bweb and bdns are configured from a JSON file each and start from their own
+quickstarts: [bweb](https://github.com/lightwebinc/bweb/blob/main/docs/quickstart.md),
+[bdns](https://github.com/lightwebinc/bdns/blob/main/QUICKSTART.md).
 Each step links to the member's own documentation rather than repeating it.
 
 The shapes behind each step are in [architecture.md](architecture.md), and
@@ -115,8 +118,14 @@ A member's host side is a module: a topic manager and a lookup service
 written against the released overlay engine's interfaces. The module never
 imports the engine, so it runs on any host built on that engine. A member
 ships the module in TypeScript, for the reference host, or in Go, to the
-`module` contract in bcommon (a Go engine host compiles it in); every
-member ships both. The steps below are the TypeScript module's.
+`module` contract in bcommon (a Go engine host compiles it in); bweb and
+bdns ship the Go module alone, and every other member ships both. The
+steps below are the TypeScript module's. The Go engine host is
+[overlay-engine](https://github.com/lightwebinc/overlay-engine): it
+compiles the Go modules in, `OVERLAY_MODULES` names the ones a host mounts,
+and its
+[docs/modules.md](https://github.com/lightwebinc/overlay-engine/blob/main/docs/modules.md)
+has the steps.
 
 **Build the module.** Each member's builds the same way; bfinger's builds to one file, with bcommon's
 TypeScript package inlined and `@bsv/sdk` left as a bare import:

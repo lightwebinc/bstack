@@ -123,9 +123,10 @@ reference host, which loads a module by path and mounts its topic managers
 and lookup services under their names; and the Go `module` package as an
 engine-neutral contract (topic managers, lookup services, the host a module
 is built against, restore, and ordered replay), which a Go engine host
-compiles in. Every member ships both; the TypeScript module is built into a
-single file that imports nothing but `@bsv/sdk`, so it shares the host's
-copy of the SDK.
+([overlay-engine](https://github.com/lightwebinc/overlay-engine)) compiles
+in. bweb and bdns ship the Go module alone; every other member ships both.
+The TypeScript module is built into a single file that imports nothing but
+`@bsv/sdk`, so it shares the host's copy of the SDK.
 
 Three properties of every conforming host:
 
@@ -292,7 +293,7 @@ object plane as a payment. Money moves beside the data.
 | Point to point | a fresh output derived from a verified identity key (BRC-29), plus a notice the recipient claims it with | built in bfinger (`pay`, `receive`); notice delivery is by hand until a message box carries it |
 | Priced question class | a price in front of a question other than the base one | built: bcommon `payee` (BRC-105 payee side) and the host module's priced classes, used by bbox, bchat, borg, bsecret and bstore |
 | Keyed content | ciphertext on the plane, a payment that releases the key (BRC-369) | key handling built in bcommon `keyed` (used by bsecret); the paid key release is designed |
-| Payment in an envelope, bounty, multi-receiver split | a payment carried by a record and settled when claimed, raced or divided | built in bbox (a payment travels inside an envelope, unbroadcast, for the recipient to internalize) and in bstore (providers race for a bounty); the multi-receiver split is designed |
+| Payment in an envelope, bounty, multi-receiver split | a payment carried by a record and settled when claimed, raced or divided | built in bbox (a payment travels inside an envelope, unbroadcast, for the recipient to internalize) and in bstore and bweb (providers race for a bounty to hold an object, servers to host a site); the multi-receiver split is designed |
 
 What each party pays, in every member that publishes. Delivery is metered
 on elected volume, flat in the number of participants, and each tier
@@ -330,6 +331,7 @@ Its packages line up with the roles:
 | Publisher | `cbor`, `record`, `commit`, `store`, `pushdrop`, `carrier`, `keyed`, `mint`, `feepolicy`, `funding`, `bwallet`, `wirewallet`, `publish`, `producer`, `chainview`, `unicast`, `nodeapi` |
 | Host module | `module` (Go): the engine-neutral contract a Go engine host compiles in, with `replay` (the walk behind a module's ordered replay) and `termsroute` (the terms route in Go); `@lightwebinc/bcommon` (TypeScript): canonical CBOR, store refs, the reader's derivation, field signatures, the funding and carrier decodes, the engine interfaces a module satisfies; `@lightwebinc/bcommon/host`: the terms route, its budgets, payment acceptance and the payee ledger |
 | Reader | `resolve`, `hostset`, `lookup`, `headers`, `verify`, `guard`, `knownkeys`, `chaintoken`, `chirp`, `termsafe`, `sanitize`, `authz` |
+| Application beside a host | `engineask`: an application's ask that the overlay engine on its host carry its topics |
 | Payments | `purse`, `heldpay` (the payer); `payee`, `payeecmd`, `acceptance` (the payee) |
 | Tests | `goldentest`, `testchain` |
 
