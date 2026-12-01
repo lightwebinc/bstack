@@ -22,6 +22,8 @@ The patterns themselves are stated in [patterns.md](patterns.md).
 | [bsecret](https://github.com/lightwebinc/bsecret) | ciphertext-only hosts: grants, versions and rotations as mined facts an auditor verifies against headers alone |
 | bchat | a proof on every message: a company, its auditor and its partner hold the same bytes by construction |
 | [bstore](https://github.com/lightwebinc/bstore) | storage as a market: publish once, providers compete to hold, availability proofs as priced questions |
+| [bweb](https://github.com/lightwebinc/bweb) | a web origin whose servers compete: a site published once, every byte proven before a browser is answered, servers racing to host it and paid on proof |
+| [bdns](https://github.com/lightwebinc/bdns) | a zone its owner publishes: a chain of signed records every nameserver verifies whole before an ordinary DNS server answers |
 
 ## The members
 
@@ -71,6 +73,20 @@ held. Incumbent UHRP hosts join unchanged through
 [bstore-bridge](https://github.com/lightwebinc/bstore-bridge),
 which runs bstore's provider in front of one.
 
+**bweb** is a web origin whose servers compete. A publisher puts a static
+site into a bstore bucket with ordinary S3 tooling and anchors it; every
+web node that asked for the site receives the same records and bytes,
+holds every byte to its hash before serving it, and answers readers over
+plain HTTP, free, behind the web server its operator already runs.
+Servers race to host a site for a bounty, and are paid only after they
+show they serve it.
+
+**bdns** is DNS whose zones are published by their owners. A zone is a
+chain of signed records; every operator that takes the zone receives each
+change once, verifies the whole zone itself, and renders it for an
+ordinary DNS server, which answers resolvers as it always has. A second
+key can guard a site's name, and a website's name answers only the web
+servers its owner's rule admits and the nameserver has tested.
 
 ## Beside the members
 
@@ -92,7 +108,11 @@ are built once. blogs proves the high-rate pattern the later members
 reuse. bbox gives releases and payment notices a transport. borg gives
 bsecret its membership, ordering and key rotation, and bchat its
 organizations and private channel keys; bchat's direct messages and
-payments travel by bbox. bstore-bridge is built on bstore.
+payments travel by bbox. bstore-bridge is built on bstore. bweb serves
+sites kept in bstore buckets and runs bstore's race for hosting instead
+of holding, and delegates a site through a borg organization. bdns can
+admit the servers behind a website's name by a permission a borg
+organization grants, and tests them with bweb's serving challenge.
 
 bfinger is live, and it is the first, not the template. Each member
 stands on its own: its own repository, published when it ships, carrying

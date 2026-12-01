@@ -6,7 +6,9 @@ belong to each member and are in its own reference; the table at the end
 points to them. Where a table below gives a key, bfinger's spelling is the
 example; every member reads the same settings from its config file, its
 flags and `<MEMBER>_<KEY>` environment variables (`BFINGER_`, `BBOX_`,
-`BCHAT_`, `BSTORE_`, `BLOGS_`, `BORG_`, `BSECRET_`).
+`BCHAT_`, `BSTORE_`, `BLOGS_`, `BORG_`, `BSECRET_`). bweb and bdns differ:
+each reads a JSON file, and a bdns publisher keeps its settings in its
+home.
 
 One rule runs through every group: **a setting that names somebody's
 deployment has no default.** A default host or submit endpoint would send
@@ -114,7 +116,10 @@ names follow bcommon's registry: `tm_<name>` for the topic manager and
 `ls_<name>` for the lookup service. A topic that more than one independent
 user can create carries entropy, a random suffix chosen once when it is
 created: `tm_<app>_<name>_<suffix>` (bbox: `tm_bbox_<name>_<suffix>`, one
-per office). bfinger's single topic, `tm_finger`, needs none.
+per office). bfinger's single topic, `tm_finger`, needs none. bweb and
+bdns name a topic from an identifier instead, one per site
+(`tm_bweb_<site>`) and one per chain of a zone (`tm_bdns_<z>`); their
+specifications, both drafts, define them.
 
 The same topic name appears in four places, and they must agree:
 
@@ -175,7 +180,7 @@ the module itself:
 | Chain tracker at a bridge's header read API | admission is checked against headers this host received |
 | The topics mounted (the reference host: `OVERLAY_TOPICS`, `OVERLAY_MODULES`) | a module mounts only on topics the host names; a module that cannot be mounted stops the host before its port opens |
 | A bridge in `feed` or `all` mode | `feed` delivers into the engine; `all` also serves the submit facade |
-| The engine's storage | the reference host stores on MySQL (its engine has no other SQL dialect); a Go engine host brings its own store |
+| The engine's storage | the reference host stores on MySQL (its engine has no other SQL dialect); a Go engine host brings its own store ([overlay-engine](https://github.com/lightwebinc/overlay-engine/blob/main/docs/storage.md): an index on Pebble or SQLite, and BEEF blobs as files) |
 
 Over plain unicast the bridge is optional: the engine's own submit route
 receives objects directly, and its chain tracker still needs a header
@@ -197,5 +202,8 @@ source the operator chose.
 | bfinger (repository, public) | [user guide, section 3](https://github.com/lightwebinc/bfinger/blob/main/docs/user-guide.md): the config file and its search order; [docs/configuration.md](https://github.com/lightwebinc/bfinger/blob/main/docs/configuration.md): every key, its flag, default and who needs it; [host/README.md](https://github.com/lightwebinc/bfinger/blob/main/host/README.md): deploying the host modules, which have no configuration of their own |
 | bbox (repository, public) | [docs/configuration.md](https://github.com/lightwebinc/bbox/blob/main/docs/configuration.md): the config file, every key and flag, `BBOX_<KEY>`, the container image; [docs/host.md](https://github.com/lightwebinc/bbox/blob/main/docs/host.md): the host module |
 | bchat (repository private), [bstore](https://github.com/lightwebinc/bstore), [borg](https://github.com/lightwebinc/borg), [bsecret](https://github.com/lightwebinc/bsecret) and [blogs](https://github.com/lightwebinc/blogs) | each has the same `docs/configuration.md` and `docs/host.md`, published with its repository |
+| bweb (repository, public) | [docs/configuration.md](https://github.com/lightwebinc/bweb/blob/main/docs/configuration.md): the JSON file a web node, a site's publisher and the checker read, every key with its default; [docs/operations.md](https://github.com/lightwebinc/bweb/blob/main/docs/operations.md): deployment behind a front server |
+| bdns (repository, public) | [docs/command.md](https://github.com/lightwebinc/bdns/blob/main/docs/command.md): a publisher's home and its `config.json`; [docs/render.md](https://github.com/lightwebinc/bdns/blob/main/docs/render.md): the renderer's configuration file |
 | bcommon (repository, public) | [docs/host-module.md](https://github.com/lightwebinc/bcommon/blob/main/docs/host-module.md): the terms route, budgets, payment acceptance and state directory every host module shares; [docs/registry.md](https://github.com/lightwebinc/bcommon/blob/main/docs/registry.md): every member's protocols, tags, magic, topics and baskets; [docs/versioning.md](https://github.com/lightwebinc/bcommon/blob/main/docs/versioning.md): pinning one tag in Go and TypeScript; [docs/dependencies.md](https://github.com/lightwebinc/bcommon/blob/main/docs/dependencies.md): the single dependency and its exact version |
 | overlay-bridge | [docs/configuration.md](https://github.com/lightwebinc/overlay-bridge/blob/main/docs/configuration.md): every flag, the modes, and the startup checks that refuse a half-configured host |
+| overlay-engine | [docs/configuration.md](https://github.com/lightwebinc/overlay-engine/blob/main/docs/configuration.md): every variable of the Go engine host, its routes, reload, and topics on demand; [docs/modules.md](https://github.com/lightwebinc/overlay-engine/blob/main/docs/modules.md): the modules it mounts and their settings |
