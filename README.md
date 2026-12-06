@@ -91,7 +91,7 @@ published as each member ships.
 | [bbox](https://github.com/lightwebinc/bbox)       | a message box replicated by the network, with payments traveling inside envelopes | repository (public); [Pattern 002](https://1bsv.net/patterns/bbox.pdf) |
 | [borg](https://github.com/lightwebinc/borg)       | organizations: membership with real revocation, group changes in an unforgeable order, keys that rotate when someone leaves | repository (public); [Pattern 003](https://1bsv.net/patterns/borg.pdf) |
 | [bsecret](https://github.com/lightwebinc/bsecret) | secrets whose hosts hold only ciphertext, with grants and rotations as facts an auditor verifies | repository (public); [Pattern 004](https://1bsv.net/patterns/bsecret.pdf) |
-| bchat                                             | team chat with a proof on every message, from a terminal or a browser; direct messages and payments ride bbox | built (repository private)                                                       |
+| bchat                                             | team chat with a proof on every message, from a terminal or a browser; direct messages and payments ride bbox | built (repository private); not under active development |
 | [bstore](https://github.com/lightwebinc/bstore)   | storage as a market: publish once, providers compete to hold and serve, readers prove every byte; an existing UHRP host joins through [bstore-bridge](https://github.com/lightwebinc/bstore-bridge) | repository (public); [Pattern 006](https://1bsv.net/patterns/bstore.pdf) |
 | [bweb](https://github.com/lightwebinc/bweb)       | a web origin whose servers compete: publish a site once, every web server proves every byte before it answers a browser, and servers race to host it, paid on proof | repository (public); [Pattern 007](https://1bsv.net/patterns/bweb.pdf) |
 | [bdns](https://github.com/lightwebinc/bdns)       | a DNS zone its owner signs and every nameserver proves before it answers; a website's name answers only the servers its owner's rule admits | repository (public); [Pattern 008](https://1bsv.net/patterns/bdns.pdf) |
@@ -101,6 +101,15 @@ One shared piece sits beside the members:
 | Piece                                             | What it is                                                                                                                                                              | Status                                        |
 | ---------------------------------------------------| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------| -----------------------------------------------|
 | [bcommon](https://github.com/lightwebinc/bcommon) | the Go library, with a TypeScript package for host modules, that carries the machinery members choose to share, and the registry of every member's on-chain identifiers | repository (public); pre-1.0, pin an exact tag |
+
+The members run on a host, and reach it over the network through a bridge:
+
+| Piece | What it is | Status |
+| ----- | ---------- | ------ |
+| [overlay-engine](https://github.com/lightwebinc/overlay-engine) | the Go overlay host: it mounts each member's Go module (topic manager and lookup service) | repository (public) |
+| [overlay-bridge](https://github.com/lightwebinc/overlay-bridge) | lands the object plane on an unmodified overlay engine, and announces the topics its engine wants | repository (public) |
+| [interest-relay](https://github.com/lightwebinc/interest-relay) | relays topic interest from hosts inside a network to its edge | repository (public) |
+| [overlay-blueprints](https://github.com/lightwebinc/overlay-blueprints) | the TypeScript reference overlay host | repository (public) |
 
 Two proofs of concept stand beside the members, on the same library and
 patterns, and are not members:
@@ -143,6 +152,8 @@ hard dependency. The network is what makes distribution reliable and global.
   <https://1bsv.net/papers/overlay-object-plane.pdf>
 - _The overlay bridge: an unmodified engine on the object plane_:
   <https://1bsv.net/papers/overlay-bridge.pdf>
+- _Topic interest: a host says what it wants now, and the fabric never hears it_:
+  <https://1bsv.net/papers/topic-interest.pdf>
 - _The bstack: publish once, prove everything, and let users ride free_:
   <https://1bsv.net/papers/bstack-patterns.pdf>, with a plain-language
   overview: <https://1bsv.net/papers/bstack-overview.pdf>
