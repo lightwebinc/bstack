@@ -81,7 +81,8 @@ replicas behind that host from DNS.
 | The manifest | one base URL per service; an absent entry means the domain does not offer it, and the reader must not go looking |
 | Replicas | one A or AAAA record per host under the base URL's name, every host serving the same certificate name; add and remove replicas in DNS, never in the manifest or in client configuration |
 | An explicit host (bfinger: `host`, `-host`) | for a domain that names no lookup service, or a read by bare identity key |
-| Quorum (bfinger: `quorum`, `-quorum`) | how many distinct addresses must answer; two or more is what lets a reader see a fork between replicas |
+| Read quorum (bfinger: `quorum`, `-quorum`) | how many distinct addresses must answer alike; two or more is what lets a reader see a fork between replicas |
+| Publish quorum (bbox, borg, bsecret: `quorum`; blogs over unicast) | how many of a publisher's hosts must hold a publication for it to count as published: `all` by default. The same word for a different question: see [conventions.md](conventions.md) |
 
 bcommon's `hostset` resolves every address behind a name, keeps the name in
 the URL, the Host header and the TLS handshake, and fans a request out
@@ -178,9 +179,10 @@ the module itself:
 | --- | --- |
 | Propagation off (no advertiser, or an empty tracker list) | the plane is the propagation; a host that also re-submits to its peers multiplies traffic, and the bridge's loop guard is sound only while the engine does not propagate |
 | Chain tracker at a bridge's header read API | admission is checked against headers this host received |
-| The topics mounted (the reference host: `OVERLAY_TOPICS`, `OVERLAY_MODULES`) | a module mounts only on topics the host names; a module that cannot be mounted stops the host before its port opens |
+| The modules and topics mounted (`OVERLAY_MODULES`, `OVERLAY_TOPICS`, and each module's own list, such as `BSTORE_BUCKETS` or `BWEB_SITES`) | a module mounts only on topics the host carries; a module that cannot be mounted stops the host before its port opens. A local application can also ask the engine for topics while it runs: see [platform.md](platform.md), "Topics on demand" |
 | A bridge in `feed` or `all` mode | `feed` delivers into the engine; `all` also serves the submit facade |
-| The engine's storage | the reference host stores on MySQL (its engine has no other SQL dialect); a Go engine host brings its own store ([overlay-engine](https://github.com/lightwebinc/overlay-engine/blob/main/docs/storage.md): an index on Pebble or SQLite, and BEEF blobs as files) |
+| The engine's storage | an index on Pebble or SQLite, and BEEF blobs as files, on the host's own disk ([overlay-engine](https://github.com/lightwebinc/overlay-engine/blob/main/docs/storage.md)); no database server |
+| Peers to repair from (`OVERLAY_GASP_PEERS`), optional | a host that was down pulls what it missed from a peer and checks it like any other arrival; nothing else passes between hosts |
 
 Over plain unicast the bridge is optional: the engine's own submit route
 receives objects directly, and its chain tracker still needs a header

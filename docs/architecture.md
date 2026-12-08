@@ -44,7 +44,7 @@ without anyone reconfiguring anything.
 | --- | --- | --- | --- |
 | Publisher | its keys, its coin, the secrets its records commit to | a settlement leg, a chain view for proofs, one submit endpoint | any host's lookup route, any reader |
 | Plane | nothing of record | publishers at ingress, subscribed hosts at egress | to parse past an object's leading marker |
-| Host | the admitted objects, indexed per topic | the plane (or publishers, over unicast), readers, its header source | another host |
+| Host | the admitted objects, indexed per topic | the plane (or publishers, over unicast), readers, its header source | another host (a peer is used only to repair what this host missed) |
 | Reader | a header source it chose, and, where a member pins keys, its pin file | a domain's discovery documents, any host, its header source | the publisher |
 
 The reader is stateless apart from its pin file. The host's storage is the
@@ -116,17 +116,19 @@ was admitted.
    chain tracker ─▶ header source this host chose (a bridge's header API)
 ```
 
-The module never imports the engine. It is written against the engine's
-declared interfaces, which bcommon reproduces in both languages: the
-TypeScript package (`@lightwebinc/bcommon`) structurally, for the
-reference host, which loads a module by path and mounts its topic managers
-and lookup services under their names; and the Go `module` package as an
-engine-neutral contract (topic managers, lookup services, the host a module
-is built against, restore, and ordered replay), which a Go engine host
-([overlay-engine](https://github.com/lightwebinc/overlay-engine)) compiles
-in. bweb and bdns ship the Go module alone; every other member ships both.
-The TypeScript module is built into a single file that imports nothing but
-`@bsv/sdk`, so it shares the host's copy of the SDK.
+The host is [overlay-engine](https://github.com/lightwebinc/overlay-engine):
+the released Go engine with storage, verification, repair between hosts and
+metrics around it, and every member's module compiled in and chosen by
+configuration. The module never imports the engine. It is written against
+bcommon's `module` package, an engine-neutral contract: topic managers,
+lookup services, the host a module is built against, restore, ordered
+replay, and the refusal a host reads a manager's verdict by. Every member
+ships a Go module under `module/`.
+
+The first members were built on a TypeScript reference host, and bfinger,
+bbox, borg, bsecret, blogs and bstore still carry that module under `host/`,
+held to the same vectors as the Go one. It is frozen: it takes fixes only,
+bweb and bdns never had one, and it is not the host to start on.
 
 Three properties of every conforming host:
 
@@ -140,8 +142,10 @@ Three properties of every conforming host:
   never to part of an answer, and the base classes are priced zero on
   every conforming host.
 
-bfinger's modules, `tm_finger` and `ls_finger`, are the built example; see
-its [host/README.md](https://github.com/lightwebinc/bfinger/blob/main/host/README.md).
+The contract, with a module written from nothing, is in overlay-engine's
+[docs/modules.md](https://github.com/lightwebinc/overlay-engine/blob/main/docs/modules.md).
+[platform.md](platform.md) follows one object through the host and its
+neighbors as they run today.
 
 ## The committed record
 
