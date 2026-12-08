@@ -114,6 +114,7 @@ The members run on a host, and reach it over the network through a bridge:
 | [overlay-engine](https://github.com/lightwebinc/overlay-engine) | the Go overlay host: it mounts each member's Go module (topic manager and lookup service) | repository (public) |
 | [overlay-bridge](https://github.com/lightwebinc/overlay-bridge) | lands the object plane on an unmodified overlay engine, and announces the topics its engine wants | repository (public) |
 | [interest-relay](https://github.com/lightwebinc/interest-relay) | relays topic interest from hosts inside a network to its edge | repository (public) |
+| [bheader](https://github.com/lightwebinc/bheader) | `bheaderd`, the block header tracker a host runs once: it checks every header itself, keeps the chain with the most work, and answers hosts, members and BRC-100 wallets on loopback | repository (public) |
 | [overlay-blueprints](https://github.com/lightwebinc/overlay-blueprints) | the TypeScript reference overlay host the first members were built on; frozen, and not the host to start on | repository (public) |
 | [beefcat](https://github.com/lightwebinc/beefcat) | netcat for the plane: a file through unmined carriers, from one command to another; a tool, not a member | repository (public) |
 
