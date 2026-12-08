@@ -90,7 +90,7 @@ $ bfinger doctor                      # what is configured, and what it answered
 `create` mints and publishes a funding tree, then, like every transition,
 settles one mined state token and submits two objects, the carrier and the token, to the
 submit endpoint. Through a bridge's facade, that one submission reaches
-every subscribed host. Without `-yes`, every command that can spend builds
+every subscribed host. Without `-yes`, every bfinger command that can spend builds
 its transactions, prints them and sends nothing.
 
 For the name to resolve, the domain publishes two documents: its
@@ -115,17 +115,69 @@ chain you run.
 ## 3. Run a host module on an overlay host
 
 A member's host side is a module: a topic manager and a lookup service
-written against the released overlay engine's interfaces. The module never
-imports the engine, so it runs on any host built on that engine. A member
-ships the module in TypeScript, for the reference host, or in Go, to the
-`module` contract in bcommon (a Go engine host compiles it in); bweb and
-bdns ship the Go module alone, and every other member ships both. The
-steps below are the TypeScript module's. The Go engine host is
-[overlay-engine](https://github.com/lightwebinc/overlay-engine): it
-compiles the Go modules in, `OVERLAY_MODULES` names the ones a host mounts,
-and its
-[docs/modules.md](https://github.com/lightwebinc/overlay-engine/blob/main/docs/modules.md)
-has the steps.
+written to the `module` contract in bcommon. The module never imports the
+engine. The host is
+[overlay-engine](https://github.com/lightwebinc/overlay-engine): every
+member's module is compiled in, and configuration names the ones a host
+mounts. Its
+[QUICKSTART.md](https://github.com/lightwebinc/overlay-engine/blob/main/QUICKSTART.md)
+runs one on a single machine in a few minutes, with a stand-in chain and no
+coin.
+
+**Build the host.**
+
+```console
+$ git clone https://github.com/lightwebinc/overlay-engine && cd overlay-engine
+$ make build                          # ./overlay-engine, one static binary
+```
+
+**Mount a module.** Name the modules, the topics the host carries, and the
+module's own list. For bfinger:
+
+```
+OVERLAY_MODULES=anytx,finger
+OVERLAY_TOPICS=tm_demo,tm_finger
+OVERLAY_ANYTX_TOPICS=tm_demo
+OVERLAY_STORE_INDEX=pebble:///var/lib/overlay/index
+OVERLAY_STORE_BLOBS=file:///var/lib/overlay/blobs
+OVERLAY_CHAIN_TRACKER_URL=http://127.0.0.1:8480
+```
+
+Every carried topic is managed by exactly one module, and the host refuses
+to start otherwise: a name not compiled in, a topic no module manages, a
+topic claimed twice. Each member's settings (`BBOX_OFFICES`, `BORG_HALLS`,
+`BSTORE_BUCKETS`, `BWEB_SITES`, `BDNS_ZONES` and the rest) are in its own
+host page and in overlay-engine's
+[docs/modules.md](https://github.com/lightwebinc/overlay-engine/blob/main/docs/modules.md),
+"Mounted modules".
+
+**Set the posture.**
+
+| Setting | Why |
+| --- | --- |
+| `OVERLAY_CHAIN_TRACKER_URL` at a header source this host chose | every admission is checked against it |
+| A bridge feeding the engine | on the plane, the plane is the propagation; the engine itself never propagates |
+| No bridge | over plain unicast, publishers submit to the engine's own `/submit` |
+| `OVERLAY_GASP_PEERS`, optional | a host that was down pulls what it missed from a peer |
+
+**Confirm it mounted.** The engine answers `GET /readyz` when it serves,
+`GET /listTopicManagers` with what it carries, and logs one line per module
+with the application and library versions built into it.
+
+Deploy a new module version to hosts before publishers use anything it
+introduces: a host running an older module refuses what it does not know.
+What every member's module shares (the terms route, budgets, payment
+acceptance and the state directory) is in
+[bcommon's host module](https://github.com/lightwebinc/bcommon/blob/main/docs/host-module.md);
+the bridge side is in
+[overlay-bridge](https://github.com/lightwebinc/overlay-bridge).
+
+### The frozen TypeScript module
+
+bfinger, bbox, borg, bsecret, blogs and bstore also carry their module in
+TypeScript under `host/`, for the reference host the first members were
+built on. It is frozen and takes fixes only. Its steps are kept here for
+hosts that still run it.
 
 **Build the module.** Each member's builds the same way; bfinger's builds to one file, with bcommon's
 TypeScript package inlined and `@bsv/sdk` left as a bare import:
@@ -155,33 +207,12 @@ serves, it calls each lookup service's `restore(outputs, storage)` with the
 unspent outputs of that module's topics and the engine's storage, because
 the engine does not replay past admissions into a lookup service on start.
 
-**Set the posture.**
-
-| Setting | Why |
-| --- | --- |
-| The engine's chain tracker at a header source this host chose | every admission is checked against it |
-| Propagation off, with a bridge feeding the engine | on the plane, the plane is the propagation |
-| Propagation as the operator runs it, and no bridge | over plain unicast |
-
-**Confirm it loaded.** Each mount logs the module and the library version
-built into it, and a module that cannot be mounted stops the host before its
-port opens:
-
-```
-finger module built with bcommon {bcommon}
-module loaded {path, topics, lookups}
-module lookup restored from storage {path, lookup, outputs}
-```
-
-Deploy a new module version to hosts before publishers use anything it
-introduces: a host running an older module refuses what it does not know.
-The whole contract, including the kill and restart behavior, is in
-[bfinger's host/README.md](https://github.com/lightwebinc/bfinger/blob/main/host/README.md);
-what every member's module shares (the terms route, budgets, payment
-acceptance and the state directory) is in
-[bcommon's host module](https://github.com/lightwebinc/bcommon/blob/main/docs/host-module.md);
-the bridge side is in
-[overlay-bridge](https://github.com/lightwebinc/overlay-bridge).
+A reference host is set with its chain tracker at a header source the
+operator chose and its propagation off behind a bridge, as above. Each mount
+logs the module and the library version built into it, and a module that
+cannot be mounted stops the host before its port opens. The whole contract
+is in
+[bfinger's host/README.md](https://github.com/lightwebinc/bfinger/blob/main/host/README.md).
 
 ## 4. Add a new member
 
@@ -247,8 +278,9 @@ bfinger's repository is the built example of the layout:
 .
 ├── cmd/<member>/        # the command: reader and publisher
 ├── internal/            # the member's own packages: schema, rules, questions
-├── host/                # the host module (TypeScript), built to one file
-├── docs/                # user guide, specification, architecture, privacy, examples
+├── module/              # the host module (Go), to bcommon's module contract
+├── docs/                # specification, user guide, configuration, limits, examples
+├── CHANGELOG.md
 ├── testdata/            # golden vectors
 ├── Makefile
 ├── LICENSE
@@ -256,13 +288,14 @@ bfinger's repository is the built example of the layout:
 └── LICENSE-THIRD-PARTY  # where a dependency's license requires its text to travel
 ```
 
-- **Pin bcommon at an exact tag** in `go.mod`, and pack the TypeScript
-  package from the same tag for the host module, so one version names both
-  halves. Build a release binary with `GOWORK=off` and confirm the linked
-  version with `go version -m`. See
+- **Pin bcommon at an exact tag** in `go.mod`. Build a release binary with
+  `GOWORK=off` and confirm the linked version with `go version -m`. See
   [bcommon's versioning](https://github.com/lightwebinc/bcommon/blob/main/docs/versioning.md).
 - **Take the parameters, not the defaults.** bcommon names no schema,
   derivation, tag or wallet profile; the member supplies its own.
+- **Follow the [conventions](conventions.md)** for exit codes,
+  configuration, metrics, verdict words and identity, so an operator who
+  runs one member can run the next.
 - **Write the specification** with its frozen list, and the user guide with
   its limits stated plainly. Where the committed record fits, cite
   [bfinger's specification](https://github.com/lightwebinc/bfinger/blob/main/docs/committed-record.md);

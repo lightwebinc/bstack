@@ -44,7 +44,9 @@ The **publisher** signs state and submits it once. The **network** delivers it.
 A **host** indexes what arrived and answers questions. A **reader** asks any
 host, or several, and checks everything against block headers it received
 itself. Publishing never involves a host directly, reading never involves the
-publisher, and no host talks to another. That separation is a property of
+publisher, and no host depends on another to receive, to verify or to answer.
+(A host that was down may pull what it missed from a peer; that is repair,
+checked like any other arrival, and nothing waits on it.) That separation is a property of
 delivery, not a wall between the parties: a reader can always approach a
 publisher directly, to arrange exclusive access to keyed content, for instance.
 Nothing in delivery or verification ever depends on that contact happening.
@@ -75,7 +77,10 @@ Nothing in delivery or verification ever depends on that contact happening.
   multi-receiver payments and flows an overlay's own rules settle.
 
 [docs/patterns.md](docs/patterns.md) states all twelve patterns with their
-mechanics and limits.
+mechanics and limits. These are design patterns, shared by the members. The
+numbered briefs published at <https://1bsv.net/patterns.html> ("Pattern 001"
+and on) are a different series: one brief per application, each showing the
+design patterns at work in it.
 
 ## The family
 
@@ -109,7 +114,8 @@ The members run on a host, and reach it over the network through a bridge:
 | [overlay-engine](https://github.com/lightwebinc/overlay-engine) | the Go overlay host: it mounts each member's Go module (topic manager and lookup service) | repository (public) |
 | [overlay-bridge](https://github.com/lightwebinc/overlay-bridge) | lands the object plane on an unmodified overlay engine, and announces the topics its engine wants | repository (public) |
 | [interest-relay](https://github.com/lightwebinc/interest-relay) | relays topic interest from hosts inside a network to its edge | repository (public) |
-| [overlay-blueprints](https://github.com/lightwebinc/overlay-blueprints) | the TypeScript reference overlay host | repository (public) |
+| [overlay-blueprints](https://github.com/lightwebinc/overlay-blueprints) | the TypeScript reference overlay host the first members were built on; frozen, and not the host to start on | repository (public) |
+| [beefcat](https://github.com/lightwebinc/beefcat) | netcat for the plane: a file through unmined carriers, from one command to another; a tool, not a member | repository (public) |
 
 Two proofs of concept stand beside the members, on the same library and
 patterns, and are not members:
@@ -132,6 +138,11 @@ hard dependency. The network is what makes distribution reliable and global.
 
 ## Documentation
 
+- [The platform as built](docs/platform.md): the pieces that run today and
+  how they fit: the host, the bridge, topic interest, storage to web to DNS,
+  delegation, and who pays whom
+- [Conventions](docs/conventions.md): what every member's commands, hosts,
+  metrics and identities have in common, and where a member still differs
 - [Architecture](docs/architecture.md): the reference architecture every member
   shares: the four roles, the plane in both postures, the overlay host and its
   module, the committed record, header sources and sovereign verification, the
@@ -154,6 +165,12 @@ hard dependency. The network is what makes distribution reliable and global.
   <https://1bsv.net/papers/overlay-bridge.pdf>
 - _Topic interest: a host says what it wants now, and the fabric never hears it_:
   <https://1bsv.net/papers/topic-interest.pdf>
+- _The data carrier_: <https://1bsv.net/papers/data-carrier.pdf>
+- _Sharding the object plane_:
+  <https://1bsv.net/papers/object-plane-sharding.pdf>
+- _Data provenance at world scale_:
+  <https://1bsv.net/papers/storage-scale-economics.pdf>
+- The application briefs, Pattern 001 and on: <https://1bsv.net/patterns.html>
 - _The bstack: publish once, prove everything, and let users ride free_:
   <https://1bsv.net/papers/bstack-patterns.pdf>, with a plain-language
   overview: <https://1bsv.net/papers/bstack-overview.pdf>
