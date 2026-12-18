@@ -68,9 +68,8 @@ zone, one bucket) without anyone electing them ahead of time.
 | The edge delivers it | the delivery edge | to exactly the consumers that asked |
 
 Interest stops at the edge: the network between edges never hears it. The
-protocol is the
-[topic interest draft](https://github.com/lightwebinc/bsv-multicast/blob/main/docs/brc-223-topic-interest.md)
-(BRC-223 as proposed; its wire is still version 0 and may change), and the
+protocol is [BRC-223](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0223.md)
+(its wire is version 0 and may still change), and the
 paper is _Topic interest_, listed in the [README](../README.md).
 
 A competitive member names **one topic per unit**: a site, a zone, a
@@ -151,7 +150,7 @@ where each member stands against it.
 | One wallet | each member keeps its own home, key and coin; a wallet outside the member (BRC-100) is supported by bfinger, bsecret and bdns only |
 | One key per context | most members put a principal's one identity key in their records; only bdns derives a separate publisher key that keeps the identity off the chain |
 | Headers | each host reads headers from a source its operator configured (a bridge, a header service); there is not yet one small header daemon every host and wallet shares |
-| Topic interest | the wire is version 0, and the draft is under review |
+| Topic interest | BRC-223 is published; its wire is version 0 and may still change |
 | Members' conventions | exit codes, configuration keys and metric names still differ between the first members and the later ones |
 
 Each member's own limits are in its repository.
