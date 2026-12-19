@@ -25,11 +25,12 @@ Where members stand:
 
 | Member | The key in its records | Linkable across a principal's units |
 | --- | --- | --- |
-| bdns | a publisher key derived for the home; the identity key appears in no chain | only by what the owner publishes |
+| bdns | a publisher key derived for the home, from a random context by default; the identity key appears in no chain | only by what the owner publishes |
+| borg | keys derived from the wallet for each use: a principal's own organization root (`borg/principal/<name>`) and a member key per organization (`borg/member/<org>`); an organization is named by its hall and origin, not by a key | not across organizations: two see two unrelated keys of one person |
 | bfinger | the identity key, by design: the record is that key's public statement | yes, it is one identity |
-| bbox, blogs, borg, bsecret, bstore, bweb | the identity key | yes: by the key |
+| bbox, blogs, bsecret, bstore, bweb | the identity key | yes: by the key |
 
-The per-context key bdns uses is the direction for the others.
+The per-context keys bdns and borg use are the direction for the others.
 
 ## Commands
 
@@ -76,7 +77,8 @@ Today both are spelled `quorum`: it is the read quorum in bfinger
 **A home per principal, not per member** is the direction: one wallet,
 outside the member and reached by the standard wallet interface (BRC-100),
 funding and signing for every member. Today each member keeps its own home;
-bfinger, bsecret and bdns can use an outside wallet.
+bfinger, bsecret, bdns and borg can use an outside wallet, and borg builds
+every token of an organization through it.
 
 ## Hosts
 

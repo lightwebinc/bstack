@@ -145,13 +145,11 @@ where each member stands against it.
 
 | Seam | Today |
 | --- | --- |
-| The host as an image | overlay-engine is built from source; it ships no container image and no release binaries yet |
-| Older quickstarts | the quickstarts of bfinger, bbox, borg, bsecret, blogs and bstore still run the frozen TypeScript host; the Go host is the one to deploy |
-| Repair of per-unit topics | a host that missed a state of a bweb site or a bdns zone is not repaired by a peer; the state arrives again when it is next published |
-| One wallet | each member keeps its own home, key and coin; a wallet outside the member (BRC-100) is supported by bfinger, bsecret and bdns only |
-| One key per context | most members put a principal's one identity key in their records; only bdns derives a separate publisher key that keeps the identity off the chain |
-| Headers | each host reads headers from a source its operator configured (a bridge, a header service); there is not yet one small header daemon every host and wallet shares |
-| Topic interest | the wire is version 0, and the draft is under review |
+| Older quickstarts | the quickstarts of bbox, blogs and bstore, and bfinger's default self-host setup, still run the frozen TypeScript host on MySQL. The borg and bsecret quickstarts run the [overlay-engine image](https://github.com/lightwebinc/overlay-engine/pkgs/container/overlay-engine), and bfinger has an engine setup beside its default |
+| One wallet | each member keeps its own home, key and coin unless it is given a wallet outside it (BRC-100): bfinger, bsecret, bdns and borg can use one, and borg builds every token of an organization through it. bbox, blogs, bstore and bweb cannot yet |
+| One key per context | most members put a principal's one identity key in their records; bdns derives a publisher key for each home (from a random context by default, so its domains are not linked), and borg a member key for each organization |
+| Headers | one header daemon, [bheaderd](https://github.com/lightwebinc/bheader), now serves a host's engine, its members and a desktop wallet from several independent sources; a member reads it only when its operator points the member at it |
+| Topic interest | the protocol is [BRC-223](https://github.com/bitcoin-sv/BRCs/blob/master/transactions/0223.md), wire version 0, which carries no signature. A signed mode (each message signed by the announcing program's key) is built in bcommon's `interestsig`, overlay-bridge and interest-relay, and is not yet part of the BRC |
 | Members' conventions | exit codes, configuration keys and metric names still differ between the first members and the later ones |
 
 Each member's own limits are in its repository.
