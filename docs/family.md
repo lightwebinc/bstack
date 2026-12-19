@@ -47,11 +47,15 @@ envelope and settle when the recipient claims it. bchat's direct messages
 and payments ride it; carrying the other members' payment notices and
 releases is designed.
 
-**borg** gives the family its organizations: membership as certificates
-that can actually be revoked, every change to a group recorded on that
-group's own chain so order is unforgeable, and group keys that rotate
-when someone leaves rather than lingering. Chat workspaces, secret grants
-and delegations all stand on it.
+**borg** gives the family its organizations. Each organization is one
+chain of tokens, named by its hall and the output its first token spent,
+never by a key, so every change to it has one unforgeable order. Its root
+key can name a few signers with listed permissions, and a separate
+recovery key can take the chain back. Membership is a grant that can
+actually be revoked, and a group's key rotates when someone leaves rather
+than lingering. Each group also publishes a receiving key, so anyone can
+seal something to the group without being in it. Chat workspaces, secret
+grants and delegations all stand on it.
 
 **bsecret** stores secrets so that the hosts holding them learn nothing:
 content is keyed before it is published, hosts hold ciphertext they
@@ -84,7 +88,9 @@ show they serve it.
 **bdns** is DNS whose zones are published by their owners. A zone is a
 chain of signed records; every operator that takes the zone receives each
 change once, verifies the whole zone itself, and renders it for an
-ordinary DNS server, which answers resolvers as it always has. A second
+ordinary DNS server, which answers resolvers as it always has. Zones can
+be signed with DNSSEC, and a child zone can be signed by several
+operators at once, so a resolver validates whichever one answers. A second
 key can guard a site's name, and a website's name answers only the web
 servers its owner's rule admits and the nameserver has tested.
 

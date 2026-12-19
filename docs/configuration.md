@@ -38,7 +38,7 @@ role names its own source and none takes headers from whoever answered.
 
 | Role | Setting | Notes |
 | --- | --- | --- |
-| Reader | a header source (bfinger: `header_url`, `-header-url`): a bridge's header read API base URL, a header service (`bhs:URL`, `chaintracks:URL`, `arcade:URL`), or public WhatsOnChain (`woc:main`, `woc:test`), the default on mainnet and testnet | bcommon's `headers` package reads each. A source that serves headers has every header checked for its proof of work; a bridge's `/v1/root/{height}` serves roots alone, where a 404 means the height is not held yet, and is kept distinct from an unreachable source |
+| Reader | a header source (bfinger: `header_url`, `-header-url`): a bridge's header read API base URL, a header service (`bhs:URL`, `chaintracks:URL`, `arcade:URL`), a BRC-100 wallet's own headers (`wallet:URL`), or public WhatsOnChain (`woc:main`, `woc:test`), the default on mainnet and testnet | bcommon's `headers` package reads each. A source that serves headers has every header checked for its proof of work; a bridge's `/v1/root/{height}` serves roots alone, where a 404 means the height is not held yet, and is kept distinct from an unreachable source |
 | Host | the engine's chain tracker, pointed at a bridge's header read API | the bridge serves the headers it received on its own header lane |
 | Bridge | an anchor for the initial chain and for gaps, and a minimum-work floor | [overlay-bridge configuration](https://github.com/lightwebinc/overlay-bridge/blob/main/docs/configuration.md): `-header-anchor` must serve `/v1/tip`, `/v1/root/{height}` and `/v1/header/{hash}`; `-header-min-bits` is `0x1d00ffff` on mainnet, and the default floor is for a lab only |
 

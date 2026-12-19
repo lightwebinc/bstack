@@ -113,7 +113,7 @@ was admitted.
      │                           classes, refuses a question with an
      │                           unknown member
      ▼
-   chain tracker ─▶ header source this host chose (a bridge's header API)
+   chain tracker ─▶ header source this host chose (bheaderd beside it)
 ```
 
 The host is [overlay-engine](https://github.com/lightwebinc/overlay-engine):
@@ -255,21 +255,29 @@ supplied by whoever answered the lookup, because then the same party
 supplied both the claim and the yardstick.
 
 ```text
-   chain ─▶ header lane ══▶ bridge: work checked, chained, stored
-                                 │
-                                 │  GET /v1/tip
-                                 │  GET /v1/root/{height}
-                                 │  GET /v1/header/{hash}
-                                 │
-                                 ├─▶ engine chain tracker (every admission)
-                                 └─▶ reader header source (every proof checked)
+   several independent sources       ──▶ bheaderd: every header checked,
+   (bulk files, chaintracks services,     the chain with the most work kept
+    WhatsOnChain, a Teranode node,         │
+    the header lane)                       │  GET /v1/tip
+                                           │  GET /v1/root/{height}
+                                           │  GET /v1/header/{hash}
+                                           │  chaintracks v2 routes
+                                           │
+                                           ├─▶ engine chain tracker (every admission)
+                                           ├─▶ bridge (follows it, checks every header again)
+                                           ├─▶ reader header source (every proof checked)
+                                           └─▶ a BRC-100 wallet ("ChainTracks URL")
 ```
+
+[bheaderd](https://github.com/lightwebinc/bheader) is one small daemon per
+host. A source only proposes headers: one that lies is refused, and more
+kinds of source make withholding harder.
 
 | Consumer | Where its headers come from |
 | --- | --- |
-| Overlay host | its chain tracker, pointed at a bridge's header read API |
-| Bridge | its own header lane, checked against a minimum-work floor, anchored and re-anchored from a header service its operator trusts |
-| Reader | a header source it names itself, or the member's default on mainnet and testnet; bcommon's `headers` package is a chain tracker over a bridge's header read API, a header service or public WhatsOnChain |
+| Overlay host | its chain tracker, pointed at the `bheaderd` on the same host, or at a bridge's header read API |
+| Bridge | its own header lane, checked against a minimum-work floor, anchored and re-anchored from a header service its operator trusts; or the whole chain, every header checked by the bridge itself, following `bheaderd` or another chaintracks source (`-header-source`) |
+| Reader | a header source it names itself, or the member's default on mainnet and testnet; bcommon's `headers` package is a chain tracker over `bheaderd` or a bridge's header read API, a chaintracks service (`chaintracks:URL`, or `arcade:URL` for the bare answers `bheaderd` and Arcade give), a block-headers-service (`bhs:URL`), public WhatsOnChain (`woc:main`), or the headers a BRC-100 wallet follows (`wallet:URL`) |
 
 Three rules hold everywhere:
 
