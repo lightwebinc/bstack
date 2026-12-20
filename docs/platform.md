@@ -68,9 +68,9 @@ zone, one bucket) without anyone electing them ahead of time.
 | The edge delivers it | the delivery edge | to exactly the consumers that asked |
 
 Interest stops at the edge: the network between edges never hears it. The
-protocol is the
-[topic interest draft](https://github.com/lightwebinc/bsv-multicast/blob/main/docs/brc-223-topic-interest.md)
-(BRC-223 as proposed; its wire is still version 0 and may change), and the
+protocol is
+[BRC-223](https://github.com/bitcoin-sv/BRCs/blob/master/transactions/0223.md)
+(its wire is version 0 and may still change), and the
 paper is _Topic interest_, listed in the [README](../README.md).
 
 A competitive member names **one topic per unit**: a site, a zone, a
