@@ -19,6 +19,8 @@ delivers each publication, once, to every host that subscribed to it; hosts are
 interchangeable replicas competing on service; and readers verify what they are
 handed instead of trusting whoever handed it over.
 
+![A publisher, the network, overlay hosts and a reader, and beneath them the patterns, the members, the shared library and the host they run on](docs/figures/stack.svg)
+
 ```text
                      ┌───────────┐
                      │ publisher │
