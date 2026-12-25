@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">bstack: four roles, and the family built on them</title>
+  <desc id="d">A publisher signs state and submits it once. The network delivers it to every subscribed overlay host, and a reader asks any host and checks the answer against block headers. bstack is the twelve patterns behind that shape and the family of applications built from them, which share the bcommon library and run on the overlay-engine host behind overlay-bridge.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa3b5"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b93f5"/>
+    </marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .wb { font-size: 12px; font-weight: 500; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+    <rect width="960" height="400" fill="#000000"/>
+
+  <!-- publisher -->
+  <rect class="box" x="24" y="60" width="160" height="100" rx="12"/>
+  <text class="h" x="40" y="90">Publisher</text>
+  <text class="s" x="40" y="112">signs state,</text>
+  <text class="s" x="40" y="129">submits it once</text>
+  <path class="plane" d="M184 110H226" marker-end="url(#b)"/>
+
+  <!-- network -->
+  <rect class="box" x="230" y="60" width="180" height="100" rx="12"/>
+  <text class="h" x="246" y="90">Network</text>
+  <text class="s" x="246" y="112">the object plane, or</text>
+  <text class="s" x="246" y="129">unicast to each host</text>
+  <path class="plane" d="M410 110H452" marker-end="url(#b)"/>
+
+  <!-- hosts -->
+  <rect class="node" x="456" y="34" width="260" height="152" rx="14"/>
+  <text class="h" x="472" y="60">Overlay hosts</text>
+  <text class="s" x="472" y="82">interchangeable replicas: each</text>
+  <text class="s" x="472" y="99">indexes what arrived, answers</text>
+  <rect class="box" x="472" y="116" width="68" height="52" rx="9"/>
+  <text class="s" x="506" y="147" text-anchor="middle">host A</text>
+  <rect class="box" x="552" y="116" width="68" height="52" rx="9"/>
+  <text class="s" x="586" y="147" text-anchor="middle">host B</text>
+  <rect class="box" x="632" y="116" width="68" height="52" rx="9"/>
+  <text class="s" x="666" y="147" text-anchor="middle">host C</text>
+  <path class="line" d="M716 110H756" marker-end="url(#a)"/>
+
+  <!-- reader -->
+  <rect class="box" x="760" y="60" width="176" height="100" rx="12"/>
+  <text class="h" x="776" y="88">Reader</text>
+  <text class="s" x="776" y="110">asks any host,</text>
+  <text class="s" x="776" y="127">checks every answer</text>
+  <text class="s" x="776" y="144">against block headers</text>
+
+  <!-- bstack -->
+  <rect class="key" x="24" y="238" width="160" height="56" rx="12"/>
+  <text class="w" x="40" y="262">bstack</text>
+  <text class="wb" x="40" y="281">the twelve patterns</text>
+  <path class="line" d="M184 266H226" marker-end="url(#a)"/>
+
+  <!-- bcommon -->
+  <rect class="box" x="24" y="302" width="160" height="56" rx="12"/>
+  <text class="h" x="40" y="326">bcommon</text>
+  <text class="s" x="40" y="345">the shared library</text>
+  <path class="line" d="M184 330H226" marker-end="url(#a)"/>
+
+  <!-- members -->
+  <rect class="box" x="230" y="238" width="270" height="120" rx="12"/>
+  <text class="h" x="246" y="272">Members</text>
+  <text class="s" x="246" y="296">bfinger, blogs, bbox, borg, bsecret,</text>
+  <text class="s" x="246" y="313">bchat, bstore, bweb, bdns:</text>
+  <text class="s" x="246" y="330">each stands on its own</text>
+  <path class="line" d="M500 298H542" marker-end="url(#a)"/>
+
+  <!-- host and bridge -->
+  <rect class="box" x="546" y="238" width="390" height="120" rx="12"/>
+  <text class="h" x="562" y="280">Host and bridge</text>
+  <text class="s" x="562" y="304">overlay-engine mounts each member's module;</text>
+  <text class="s" x="562" y="321">overlay-bridge lands the object plane on it</text>
+  <path class="line" d="M631 238V190" marker-end="url(#a)"/>
+
+  <text class="lab" x="24" y="384">Every pattern also runs over plain unicast to the hosts; the network is what makes distribution reliable and global.</text>
+</svg>
