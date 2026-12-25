@@ -21,26 +21,6 @@ handed instead of trusting whoever handed it over.
 
 ![A publisher, the network, overlay hosts and a reader, and beneath them the patterns, the members, the shared library and the host they run on](docs/figures/stack.svg)
 
-```text
-                     ┌───────────┐
-                     │ publisher │
-                     └─────┬─────┘
-                           │  one flow, up
-                           ▼
-        ┌────────────────────────────────────┐
-        │          the object plane          │
-        │        (multicast delivery)        │
-        └────┬─────────────┬─────────────┬───┘
-             │             │             │  every subscribed host,
-             ▼             ▼             ▼  at the same moment
-        ┌────────┐    ┌────────┐    ┌────────┐
-        │ host A │    │ host B │    │ host C │
-        └────┬───┘    └────┬───┘    └────┬───┘
-             │             │             │  lookups, any host
-             ▼             ▼             ▼
-  readers, verifying against headers they received themselves
-```
-
 Four roles, and the pairs you would expect to be coupled never need to touch.
 The **publisher** signs state and submits it once. The **network** delivers it.
 A **host** indexes what arrived and answers questions. A **reader** asks any
