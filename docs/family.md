@@ -102,7 +102,8 @@ and it is used only inside the grant the owner signed for that gateway's
 key. Every record travels in a carrier that spends one stamp of its
 signer; a host keeps one record for each name, the highest sequence it
 took, and a reader that asks several hosts makes the same check on every
-answer. Grants export as files an ordinary router reads.
+answer. Grants export as files an ordinary router reads. Its host is
+`bvpc-engine`, overlay-engine built with the bvpc module.
 
 ## Beside the members
 

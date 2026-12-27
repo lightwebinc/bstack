@@ -73,7 +73,7 @@
   <rect class="box" x="230" y="238" width="270" height="120" rx="12"/>
   <text class="h" x="246" y="272">Members</text>
   <text class="s" x="246" y="296">bfinger, blogs, bbox, borg, bsecret,</text>
-  <text class="s" x="246" y="313">bchat, bstore, bweb, bdns:</text>
+  <text class="s" x="246" y="313">bchat, bstore, bweb, bdns, bvpc:</text>
   <text class="s" x="246" y="330">each stands on its own</text>
   <path class="line" d="M500 298H542" marker-end="url(#a)"/>
 
