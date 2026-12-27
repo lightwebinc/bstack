@@ -69,7 +69,7 @@ zone, one bucket) without anyone electing them ahead of time.
 
 Interest stops at the edge: the network between edges never hears it. The
 protocol is
-[BRC-223](https://github.com/bitcoin-sv/BRCs/blob/master/transactions/0223.md)
+[BRC-223](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0223.md)
 (its wire is version 0 and may still change), and the
 paper is _Topic interest_, listed in the [README](../README.md).
 
@@ -146,10 +146,10 @@ where each member stands against it.
 | Seam | Today |
 | --- | --- |
 | Older quickstarts | the quickstarts of bbox, blogs and bstore, and bfinger's default self-host setup, still run the frozen TypeScript host on MySQL. The borg and bsecret quickstarts run the [overlay-engine image](https://github.com/lightwebinc/overlay-engine/pkgs/container/overlay-engine), and bfinger has an engine setup beside its default |
-| One wallet | each member keeps its own home, key and coin unless it is given a wallet outside it (BRC-100): bfinger, bsecret, bdns and borg can use one, and borg builds every token of an organization through it. bbox, blogs, bstore and bweb cannot yet |
+| One wallet | each member keeps its own home and coin pool. A wallet outside it (BRC-100), on the same machine, can hold the identity key in bbox, bdns, bfinger, blogs, borg, bsecret and bstore, and borg builds every token of an organization through it. bweb cannot use one yet |
 | One key per context | most members put a principal's one identity key in their records; bdns derives a publisher key for each home (from a random context by default, so its domains are not linked), and borg a member key for each organization |
 | Headers | one header daemon, [bheaderd](https://github.com/lightwebinc/bheader), now serves a host's engine, its members and a desktop wallet from several independent sources; a member reads it only when its operator points the member at it |
-| Topic interest | the protocol is [BRC-223](https://github.com/bitcoin-sv/BRCs/blob/master/transactions/0223.md), wire version 0, which carries no signature. A signed mode (each message signed by the announcing program's key) is built in bcommon's `interestsig`, overlay-bridge and interest-relay, and is not yet part of the BRC |
+| Topic interest | the protocol is [BRC-223](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0223.md), wire version 0, which carries no signature. A signed mode (each message signed by the announcing program's key) is built in bcommon's `interestsig`, overlay-bridge and interest-relay, and is not yet part of the BRC |
 | Members' conventions | exit codes, configuration keys and metric names still differ between the first members and the later ones |
 
 Each member's own limits are in its repository.

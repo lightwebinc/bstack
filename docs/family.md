@@ -24,6 +24,7 @@ The patterns themselves are stated in [patterns.md](patterns.md).
 | [bstore](https://github.com/lightwebinc/bstore) | storage as a market: publish once, providers compete to hold, availability proofs as priced questions |
 | [bweb](https://github.com/lightwebinc/bweb) | a web origin whose servers compete: a site published once, every byte proven before a browser is answered, servers racing to host it and paid on proof |
 | [bdns](https://github.com/lightwebinc/bdns) | a zone its owner publishes: a chain of signed records every nameserver verifies whole before an ordinary DNS server answers |
+| [bvpc](https://github.com/lightwebinc/bvpc) | a network's control plane as signed records: grants its owner signs, routes each gateway signs, one record kept for each name |
 
 ## The members
 
@@ -94,6 +95,15 @@ operators at once, so a resolver validates whichever one answers. A second
 key can guard a site's name, and a website's name answers only the web
 servers its owner's rule admits and the nameserver has tested.
 
+**bvpc** is the control plane of a virtual network. The owner signs a
+network record and one grant for each member: a key, its prefixes and its
+site. Each gateway signs a route record that says where its prefixes live,
+and it is used only inside the grant the owner signed for that gateway's
+key. Every record travels in a carrier that spends one stamp of its
+signer; a host keeps one record for each name, the highest sequence it
+took, and a reader that asks several hosts makes the same check on every
+answer. Grants export as files an ordinary router reads.
+
 ## Beside the members
 
 Two proofs of concept are built on bcommon and the patterns without being
@@ -104,7 +114,7 @@ and commit the usage on chain by Merkle root. **bgateway** carries IP
 packets in batches inside unmined carrier transactions, published once
 onto the object plane and verified by every subscribed router with one
 SPV check per funding tree and one signature per batch. Both repositories
-are private and not under active development.
+are private.
 
 ## How the members lean on each other
 
