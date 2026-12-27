@@ -336,7 +336,7 @@ monetizes the audience it owns.
 **bcommon** is the machinery members choose to share, public and
 application-neutral: an application supplies its schema, derivation, tags
 and wallet profile as parameters, and nothing in the library names one.
-Its packages line up with the roles:
+Its main packages line up with the roles:
 
 | Role | bcommon packages |
 | --- | --- |

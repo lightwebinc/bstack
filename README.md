@@ -82,6 +82,7 @@ published as each member ships.
 | [bstore](https://github.com/lightwebinc/bstore)   | storage as a market: publish once, providers compete to hold and serve, readers prove every byte; an existing UHRP host joins through [bstore-bridge](https://github.com/lightwebinc/bstore-bridge) | repository (public); [Pattern 006](https://1bsv.net/patterns/bstore.pdf) |
 | [bweb](https://github.com/lightwebinc/bweb)       | a web origin whose servers compete: publish a site once, every web server proves every byte before it answers a browser, and servers race to host it, paid on proof | repository (public); [Pattern 007](https://1bsv.net/patterns/bweb.pdf) |
 | [bdns](https://github.com/lightwebinc/bdns)       | a DNS zone its owner signs and every nameserver proves before it answers; a website's name answers only the servers its owner's rule admits | repository (public); [Pattern 008](https://1bsv.net/patterns/bdns.pdf) |
+| [bvpc](https://github.com/lightwebinc/bvpc)       | the control plane of a virtual network as signed records: its owner says which keys are members and which prefixes each may use, each gateway says where its prefixes live, and every reader checks each record itself | repository (public) |
 
 One shared piece sits beside the members:
 
@@ -105,8 +106,8 @@ patterns, and are not members:
 
 | Project | One line | Status |
 | ------- | -------- | ------ |
-| bflow | pay-per-flow: bilateral payment channels that settle what two independent meters agreed, with usage committed by Merkle root | proof of concept (repository private); not under active development |
-| bgateway | IP packets in batches inside unmined carrier transactions, delivered over the object plane to verifying routers | research prototype (repository private); not under active development |
+| bflow | pay-per-flow: bilateral payment channels that settle what two independent meters agreed, with usage committed by Merkle root | proof of concept (repository private) |
+| bgateway | IP packets in batches inside unmined carrier transactions, delivered over the object plane to verifying routers | research prototype (repository private) |
 
 [docs/family.md](docs/family.md) maps each member to the patterns it
 demonstrates and to the members it leans on.

@@ -77,8 +77,9 @@ Today both are spelled `quorum`: it is the read quorum in bfinger
 **A home per principal, not per member** is the direction: one wallet,
 outside the member and reached by the standard wallet interface (BRC-100),
 funding and signing for every member. Today each member keeps its own home;
-bfinger, bsecret, bdns and borg can use an outside wallet, and borg builds
-every token of an organization through it.
+bbox, bdns, bfinger, blogs, borg, bsecret and bstore can keep the identity
+key in an outside wallet, and borg builds every token of an organization
+through it.
 
 ## Hosts
 
