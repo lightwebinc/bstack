@@ -106,8 +106,8 @@ patterns, and are not members:
 
 | Project | One line | Status |
 | ------- | -------- | ------ |
-| bflow | pay-per-flow: bilateral payment channels that settle what two independent meters agreed, with usage committed by Merkle root | proof of concept (repository private) |
-| bgateway | IP packets in batches inside unmined carrier transactions, delivered over the object plane to verifying routers | research prototype (repository private) |
+| [bflow](https://github.com/lightwebinc/bflow) | pay-per-flow: bilateral payment channels that settle what two independent meters agreed, with usage committed by Merkle root | proof of concept; repository (public) |
+| [bgateway](https://github.com/lightwebinc/bgateway) | IP packets in batches inside unmined carrier transactions, delivered over the object plane to verifying routers | research prototype; repository (public) |
 
 [docs/family.md](docs/family.md) maps each member to the patterns it
 demonstrates and to the members it leans on.
