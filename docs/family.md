@@ -109,13 +109,13 @@ answer. Grants export as files an ordinary router reads. Its host is
 
 Two proofs of concept are built on bcommon and the patterns without being
 members; neither publishes a committed record or runs a host module.
-**bflow** is pay-per-flow: a payer and a payee open a bilateral channel,
+**[bflow](https://github.com/lightwebinc/bflow)** is pay-per-flow: a payer and a payee open a bilateral channel,
 meter a service on both sides, settle the lower of the two cumulatives,
-and commit the usage on chain by Merkle root. **bgateway** carries IP
+and commit the usage on chain by Merkle root. **[bgateway](https://github.com/lightwebinc/bgateway)** carries IP
 packets in batches inside unmined carrier transactions, published once
 onto the object plane and verified by every subscribed router with one
 SPV check per funding tree and one signature per batch. Both repositories
-are private.
+are public.
 
 ## How the members lean on each other
 
