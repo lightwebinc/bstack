@@ -6,8 +6,8 @@ a new member to the family. Each member works the same way: its own
 command reads and publishes, its config file, flags and `<MEMBER>_<KEY>`
 environment variables (`BFINGER_`, `BBOX_`, and so on) carry the settings,
 and its host module mounts on an overlay host. bfinger is the worked example
-below because it is live on mainnet with a public host; the other public
-members follow the same steps, bbox for one in its
+below because it reads records from the BSV mainnet chain and one public
+host answers today; the other public members follow the same steps, bbox for one in its
 [user guide](https://github.com/lightwebinc/bbox/blob/main/docs/user-guide.md)
 and [configuration](https://github.com/lightwebinc/bbox/blob/main/docs/configuration.md).
 bweb and bdns are configured from a JSON file each and start from their own
